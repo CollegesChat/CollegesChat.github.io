@@ -63,20 +63,6 @@
     color: var(--color-link);
     font-weight: 700;
   }
-
-  li.load-failed {
-    padding: 0.2rem 0;
-    color: var(--color-accent-default);
-    font-size: 0.85rem;
-  }
-
-  a.all {
-    display: block;
-    margin-top: 0.4rem;
-    padding: 0.2rem 0;
-    color: var(--color-accent-default);
-    font-size: 0.85rem;
-  }
 }
 
 .same-province-title {

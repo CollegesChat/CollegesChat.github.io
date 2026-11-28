@@ -71,15 +71,14 @@
 {{ if gt (len $dirParts) $provinceIndex }}
 {{ $province := index $dirParts $provinceIndex }}
 {{ $sameProvincePages := $.Parent.RegularPages }}
-<nav class="same-province-menu"
-     aria-label="同省学校列表"
-     data-province-index="{{ $.Parent.RelPermalink }}index.json">
+<nav class="same-province-menu" aria-label="同省学校列表">
   <div class="same-province-title">{{ $province }}高校{{ if $isArchivedUniversity }}（归档）{{ end }}</div>
-  {{/* 空 ul 是同省列表的 JS 挂载点；class 顺便让 djLint H020 认出它不是遗留空标签 */}}
-  <ul class="same-province-list"></ul>
-  <noscript>
-    <a class="all" href="{{ $.Parent.RelPermalink }}">查看全部 {{ len $sameProvincePages }} 所 →</a>
-  </noscript>
+  <ul class="same-province-list">
+    {{ $currentPage := $ }}
+    {{ range sort $sameProvincePages "Title" }}
+    <li{{ if eq .RelPermalink $currentPage.RelPermalink }} class="active"{{ end }}><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
 </nav>
 {{ end }}
 {{ end }}
