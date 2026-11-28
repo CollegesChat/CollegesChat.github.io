@@ -14,7 +14,7 @@
       | resources.Fingerprint -}}
     <script type="module" src="{{ $js.RelPermalink }}"></script>
     {{- range slice "css/university-spec.css" "css/fold-paragraphs.css" -}}
-    {{- with resources.Get . | resources.Minify | resources.Fingerprint -}}
+    {{- with resources.Get . | css.PostCSS | resources.Minify | resources.Fingerprint -}}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
     {{- end -}}
     {{- end -}}
