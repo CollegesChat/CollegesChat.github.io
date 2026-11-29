@@ -21,7 +21,7 @@ TARGETS = (
 )
 
 FRONT_MATTER = re.compile(r'\A---\n(.*?)\n---', re.S)
-OWNED = re.compile(r'(?m)^[ \t]*(?:url|title|outputs):.*\n')
+OWNED = re.compile(r'(?m)^[ \t]*(?:url|title|linkTitle|outputs):.*\n')
 
 
 def assign(index, url, title):
@@ -30,7 +30,7 @@ def assign(index, url, title):
     fm, rest = (m[1], text[m.end():]) if m else ('', text)
     # 重写 url/title 而不是追加，保证重复执行不会越跑越长
     kept = OWNED.sub('', fm).strip('\n')
-    head = f'url: {url}\ntitle: {title}\n' + (kept + '\n' if kept else '')
+    head = f'url: {url}\ntitle: {title}高校\nlinkTitle: {title}\n' + (kept + '\n' if kept else '')
     # rest 自带换行，'---' 后有无尾随换行取决于上游生成器
     index.write_text(f'---\n{head}---{rest}', encoding='utf-8')
 

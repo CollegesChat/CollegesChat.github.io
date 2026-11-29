@@ -46,10 +46,10 @@ https://github.com/alex-shpak/hugo-book
 {{- $crumbs := slice }}
 {{- range $ancestor := .Ancestors.Reverse }}
   {{- if and $ancestor.Permalink (ne $ancestor.Path "/docs") }}
-  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" (partial "docs/title" $ancestor) "item" (printf "%s%s" $canonicalBase $ancestor.RelPermalink)) }}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" ($ancestor.Title | default (partial "docs/title" $ancestor)) "item" (printf "%s%s" $canonicalBase $ancestor.RelPermalink)) }}
   {{- end }}
 {{- end }}
-{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" (partial "docs/title" .) "item" (printf "%s%s" $canonicalBase .RelPermalink)) }}
+{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" (.Title | default (partial "docs/title" .)) "item" (printf "%s%s" $canonicalBase .RelPermalink)) }}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs | jsonify | safeJS }}</script>
 {{- end }}
 
