@@ -72,7 +72,7 @@
 {{ $province := index $dirParts $provinceIndex }}
 {{ $sameProvincePages := $.Parent.RegularPages }}
 <nav class="same-province-menu" aria-label="同省学校列表">
-  <div class="same-province-title">{{ $province }}高校{{ if $isArchivedUniversity }}（归档）{{ end }}</div>
+  <div class="same-province-title"><a href="{{ $.Parent.RelPermalink }}">{{ $province }}高校{{ if $isArchivedUniversity }}（归档）{{ end }}</a></div>
   <ul class="same-province-list">
     {{ $currentPage := $ }}
     {{ range sort $sameProvincePages "Title" }}
