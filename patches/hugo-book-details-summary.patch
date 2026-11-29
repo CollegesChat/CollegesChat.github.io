@@ -1,0 +1,13 @@
+diff --git a/assets/styles/markdown.css b/assets/styles/markdown.css
+index 5e74446..ee2ece3 100644
+--- a/assets/styles/markdown.css
++++ b/assets/styles/markdown.css
+@@ -206,7 +206,7 @@
+       }
+     }
+ 
+-    &[open] summary {
++    &[open] > summary {
+       margin-bottom: 0;
+ 
+       &::before {

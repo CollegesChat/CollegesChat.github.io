@@ -11,6 +11,8 @@ if [ ! -d node_modules ]; then
 fi
 export PATH="$(pwd)/node_modules/.bin:${PATH}"
 
+scripts/apply_theme_patches.sh
+
 # Cloudflare 会给 CF_PAGES_URL，用它覆盖 baseURL；GitHub Pages 没有，走配置里的默认值
 hugo_args=(build --gc --minify -d public)
 if [[ -n "${CF_PAGES_URL:-}" ]]; then

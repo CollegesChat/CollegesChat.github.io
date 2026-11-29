@@ -9,6 +9,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 python3 scripts/assign_province_urls.py
 scripts/fetch_questionnaires.sh
 scripts/fetch_home_readme.sh
+scripts/apply_theme_patches.sh
 # 走环境变量而不是 sed，这样本地预览不会改动 hugo.yaml
 export HUGO_COPYRIGHT="$(scripts/copyright_line.sh)"
 exec hugo server --renderToMemory --cleanDestinationDir
