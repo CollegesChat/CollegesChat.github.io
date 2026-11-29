@@ -70,15 +70,12 @@
 {{ $provinceIndex := cond $isArchivedUniversity 3 2 }}
 {{ if gt (len $dirParts) $provinceIndex }}
 {{ $province := index $dirParts $provinceIndex }}
-{{ $sameProvincePages := $.Parent.RegularPages }}
 <nav class="same-province-menu" aria-label="同省学校列表">
   <div class="same-province-title"><a href="{{ $.Parent.RelPermalink }}">{{ $province }}高校{{ if $isArchivedUniversity }}（归档）{{ end }}</a></div>
-  <ul class="same-province-list">
-    {{ $currentPage := $ }}
-    {{ range sort $sameProvincePages "Title" }}
-    <li{{ if eq .RelPermalink $currentPage.RelPermalink }} class="active"{{ end }}><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-    {{ end }}
-  </ul>
+  {{- $list := partialCached "docs/same-province-list" $.Parent $.Parent.RelPermalink -}}
+  {{- $needle := printf "data-href=\"%s\"" $.RelPermalink -}}
+  {{- $replacement := printf "class=\"active\" data-href=\"%s\"" $.RelPermalink -}}
+  {{- replace $list $needle $replacement | safeHTML -}}
 </nav>
 {{ end }}
 {{ end }}

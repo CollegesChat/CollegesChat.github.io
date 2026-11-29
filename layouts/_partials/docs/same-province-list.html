@@ -1,0 +1,5 @@
+<ul class="same-province-list">
+  {{- range sort .RegularPages "Title" }}
+  <li data-href="{{ .RelPermalink }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+  {{- end }}
+</ul>
