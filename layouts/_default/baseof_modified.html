@@ -6,8 +6,10 @@
     {{ partial "docs/html-head" . }}
     {{ partialCached "docs/inject/head" . }}
     {{/* 源文件在 assets/js/、assets/css/：static/ 下的文件不走 Hugo Pipes，--minify 也不会压缩它们 */}}
+    {{/* target 与 postcss.config.js 的 overrideBrowserslist、inject/footer.html 的警告阈值保持一致 */}}
     {{- $js := resources.Get "js/university-spec.js"
       | js.Build (dict "format" "esm"
+        "target" (slice "chrome105" "firefox121" "safari15.4")
         "minify" (cond hugo.IsDevelopment false true)
         "sourceMap" (cond hugo.IsDevelopment "linked" "none")
         "charset" "utf8")
