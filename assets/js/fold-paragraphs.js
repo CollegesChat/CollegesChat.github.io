@@ -2,8 +2,11 @@
  * 自动折叠 H2#自由补充 下面超过3行的 Axx: 开头的 p 标签
  */
 export function initParagraphFolder() {
-  // 找到所有以 "自由补充" 开头的标题（含 v1/v2 两个 tab 的 ## 自由补充-v1 / 自由补充-v2）
-  const headings = document.querySelectorAll('[id^="自由补充"]');
+  // tab 页的标题 id 被 tab 短代码加了 v1-/v2- 前缀（见 layouts/_shortcodes/tab.html），
+  // 与 university-spec.js 一致：先允许可选版本前缀，再匹配 自由补充。
+  const headings = Array.from(document.querySelectorAll("h2[id]")).filter((h2) =>
+    /^(v[12]-)?自由补充/.test(h2.id),
+  );
   if (!headings.length) return;
 
   // 标题之后是单个 <ul>，里面的回答在 <li> 中（一个 <li> 可能含多个 <p>，视为同一个回答）
