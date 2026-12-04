@@ -184,11 +184,31 @@ mark {
   }
 }
 
-blockquote + details .markdown-inner > ul:first-child {
+/* 数据来源列表：generator 按问卷版本拆成两个 details。v1 全是短 ID，三栏排布省空间；
+   v2 是带完整元信息的长条目，单栏 + outside 让项目符号悬挂、长文本自然折行。
+   用 class 而非 blockquote + details 的相邻关系——纯 v2 页没有 source-v1，位置会变。 */
+details.source-v1 .markdown-inner > ul:first-child {
   column-count: auto;
   column-gap: 10px;
   list-style-position: inside;
   column-width: 180px;
+}
+
+details.source-v2 .markdown-inner > ul:first-child {
+  list-style-position: outside;
+}
+
+/* 混合页（v1+v2 两个 details 都在）：来源跟 tab 联动，默认/无 active 显示 v1。
+   纯 v1 或纯 v2 页只有一个 details，不匹配外层 :has，始终显示。 */
+article:has(> details.source-v1 ~ details.source-v2) {
+  > details.source-v2 {
+    display: none;
+  }
+
+  &:has(.book-tabs-label:is(:target, .is-active)[href$="-1"]) {
+    > details.source-v1 { display: none; }
+    > details.source-v2 { display: block; }
+  }
 }
 
 .markdown li > details {
