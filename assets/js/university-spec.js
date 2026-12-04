@@ -51,7 +51,7 @@ onDomReady(() => {
   };
 
   const infoMap = Object.fromEntries(
-    [...document.querySelectorAll("blockquote + details li")]
+    [...document.querySelectorAll("blockquote ~ details li")]
       .map((li) => {
         const text = li.textContent.trim();
         const match = text.match(/^(A\d+)\s*\((.*?)\)(?:\s*:\s*(.*))?$/);
