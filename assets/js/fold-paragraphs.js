@@ -31,7 +31,8 @@ export function initParagraphFolder() {
   const makeBtn = (onToggle) => {
     const btn = document.createElement("span");
     btn.className = "fold-toggle-btn";
-    btn.textContent = "展开全文 ↓";
+    btn.innerHTML =
+      '<span class="fold-toggle-label">展开全文</span><span class="icon icon-arrow-left fold-toggle-icon" aria-hidden="true"></span>';
     btn.addEventListener("click", onToggle);
     return btn;
   };
@@ -72,7 +73,10 @@ export function initParagraphFolder() {
       t.el.classList.add("is-clamped");
       const btn = makeBtn(() => {
         const isClamped = t.el.classList.toggle("is-clamped");
-        btn.textContent = isClamped ? "展开全文 ↓" : "收起全文 ↑";
+        btn.classList.toggle("is-expanded", !isClamped);
+        btn.querySelector(".fold-toggle-label").textContent = isClamped
+          ? "展开全文"
+          : "收起全文";
       });
       if (t.single) t.el.after(btn);
       else t.li.append(btn);

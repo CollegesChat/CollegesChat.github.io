@@ -27,7 +27,9 @@
 
 /* 展开/收起 按钮样式 */
 .fold-toggle-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
   color: var(--color-link);
   cursor: pointer;
   font-size: 13px;
@@ -37,7 +39,13 @@
   user-select: none;
   -webkit-user-select: none;
 
-  &:hover {
-    text-decoration: underline;
+  /* 复用侧栏 arrow-left.svg：默认 -90° 指向下（展开），展开后 +90° 指向上（收起） */
+  .fold-toggle-icon {
+    rotate: var(--fold-rotate, -90deg);
+    transition: rotate 0.15s ease;
+  }
+
+  &.is-expanded {
+    --fold-rotate: 90deg;
   }
 }
