@@ -42,6 +42,7 @@
       {{ template "toc-container" . }} <!-- Table of Contents -->
     </main>
     {{ partial "docs/inject/body" . }}
+    {{ partial "docs/inject/footer" . }}
   </body>
 </html>
 {{ define "menu-container" }}

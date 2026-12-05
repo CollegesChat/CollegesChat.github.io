@@ -1,33 +1,37 @@
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    var ua = navigator.userAgent;
     var warningDiv = document.getElementById("browser-warning");
     var closeBtn = document.getElementById("close-warning");
-    // console.log(ua, warningDiv, closeBtn);
-    // 1. 檢測是否為舊瀏覽器
-    var isOld = (function () {
-      var chrome = ua.match(/Chrome\/(\d+)/);
-      if (chrome && parseInt(chrome[1]) < 105) return true;
-      var ff = ua.match(/Firefox\/(\d+)/);
-      if (ff && parseInt(ff[1]) < 121) return true;
-      var safari = ua.match(/Version\/(\d+\.\d+) Safari/);
-      if (safari && parseFloat(safari[1]) < 15.4) return true;
-      return false;
-    })();
+    var KEY = "browser-warning-dismissed";
 
-    // 2. 決定是否顯示
-    var isDismissed =
-      localStorage.getItem("browser-warning-dismissed") === "true";
+    // 不猜 UA 版本：直接測本站下限所依賴的 :has()。
+    // :has() 首個穩定版正好是 Chrome 105 / Firefox 121 / Safari 15.4，
+    // 也都晚於 selector() 條件語法（Chrome 83 / Firefox 69 / Safari 14.1）；
+    // 舊瀏覽器不認 selector() 只會回 false，正是想要的結果。
+    var supportsHas = false;
+    try {
+      supportsHas = !!(
+        window.CSS &&
+        CSS.supports &&
+        CSS.supports("selector(:has(*))")
+      );
+    } catch (e) {}
 
-    if (isOld && !isDismissed && warningDiv) {
+    var dismissed = false;
+    try {
+      dismissed = localStorage.getItem(KEY) === "true";
+    } catch (e) {}
+
+    if (!supportsHas && !dismissed && warningDiv) {
       warningDiv.style.display = "block";
     }
 
-    // 3. 綁定關閉事件 (使用事件監聽，並確保按鈕存在)
     if (closeBtn && warningDiv) {
       closeBtn.addEventListener("click", function () {
         warningDiv.style.display = "none";
-        localStorage.setItem("browser-warning-dismissed", "true");
+        try {
+          localStorage.setItem(KEY, "true");
+        } catch (e) {}
       });
     }
   });
