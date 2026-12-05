@@ -27,6 +27,12 @@
   height: 100%;
 }
 
+/* 只作用于叶子 UL：若祖先也被 contain，滚动高度会被占位尺寸锁死。 */
+.book-menu nav:not(.same-province-menu) ul:not(:has(ul)) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3000px;
+}
+
 .old-version-link {
   margin-top: auto;
   color: var(--color-link);
