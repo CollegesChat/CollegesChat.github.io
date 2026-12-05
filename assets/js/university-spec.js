@@ -57,10 +57,18 @@ onDomReady(() => {
         const match = text.match(/^(A\d+)\s*\((.*?)\)(?:\s*:\s*(.*))?$/);
         if (!match) return null;
         const [, id, time, meta] = match;
-        return [id, { time, metaLines: buildMetaLines((meta || "").trim()) }];
+        // 版本来自来源 details 的 class；没有 v2 class 的一律按 v1（旧版单 tab 页）
+        const version = li.closest("details")?.classList.contains("source-v2") ? "v2" : "v1";
+        return [`${version}:${id}`, { time, metaLines: buildMetaLines((meta || "").trim()) }];
       })
       .filter(Boolean),
   );
+
+  // 单版本页没有 tab，标题 id 也没有 v1-/v2- 前缀；此时页面级来源 class 是唯一可靠信号。
+  // 纯 v1 页只有 source-v1，纯 v2 页只有 source-v2，双版本页两者都有（但标题一定带前缀）。
+  const hasV1Source = !!document.querySelector("details.source-v1");
+  const hasV2Source = !!document.querySelector("details.source-v2");
+  const singlePageVersion = hasV2Source && !hasV1Source ? "v2" : "v1";
 
   const escapeHtml = (str) =>
     str.replace(
@@ -75,13 +83,13 @@ onDomReady(() => {
         })[ch],
     );
 
-  const makeIdSpan = (id, info) => {
+  const makeIdSpan = (id, info, version) => {
     const actionText = isTouchDevice ? "长按反馈问题" : "右键反馈问题";
     let title = `回答时间: ${info?.time || ""}`;
     const metaLines = info?.metaLines || "";
     if (metaLines) title += `\n${metaLines}`;
     title += ` (${actionText})`;
-    return `<span class="id-link" data-id="${id}" data-title="${escapeHtml(title)}">${id}</span>`;
+    return `<span class="id-link" data-id="${id}" data-version="${version}" data-title="${escapeHtml(title)}">${id}</span>`;
   };
 
   //  为已有 HTML 中的 ID 添加交互式 span（后端已完成重复回答折叠）
@@ -95,6 +103,10 @@ onDomReady(() => {
     while (sib && sib.tagName !== "UL") sib = sib.nextElementSibling;
     const ul = sib;
     if (!ul) return;
+    // 标题前缀来自 tab 短代码；无前缀说明是单版本页，回退到页面级来源判定
+    const prefix = h2.id.match(/^(v[12])-/)?.[1];
+    const version = prefix || singlePageVersion;
+    const spanFor = (id) => makeIdSpan(id, infoMap[`${version}:${id}`], version);
     for (const li of ul.querySelectorAll(":scope > li")) {
       const details = li.querySelector("details");
       if (details) {
@@ -105,11 +117,11 @@ onDomReady(() => {
             const text = el.textContent;
             if (/^\s*A\d+[:：]/.test(text)) {
               el.innerHTML = text.replace(/^\s*(A\d+)/, (_, id) =>
-                makeIdSpan(id, infoMap[id]),
+                spanFor(id),
               );
             } else {
               el.innerHTML = text.replace(/A\d+/g, (id) =>
-                makeIdSpan(id, infoMap[id]),
+                spanFor(id),
               );
             }
           });
@@ -117,7 +129,7 @@ onDomReady(() => {
           const div = details.querySelector("div");
           if (div) {
             div.innerHTML = div.textContent.replace(/A\d+/g, (id) =>
-              makeIdSpan(id, infoMap[id]),
+              spanFor(id),
             );
           }
         }
@@ -127,7 +139,7 @@ onDomReady(() => {
           // 保留 <p> 结构，只替换开头的 A 编号，供 fold-paragraphs 折叠
           directPs.forEach((p) => {
             p.innerHTML = p.textContent.replace(/^\s*(A\d+)/, (_, id) =>
-              makeIdSpan(id, infoMap[id]),
+              spanFor(id),
             );
           });
         } else {
@@ -138,7 +150,7 @@ onDomReady(() => {
           while (li.firstChild) p.appendChild(li.firstChild);
           li.appendChild(p);
           p.innerHTML = p.textContent.replace(/^\s*(A\d+)/, (_, id) =>
-            makeIdSpan(id, infoMap[id]),
+            spanFor(id),
           );
         }
       }
@@ -163,6 +175,7 @@ onDomReady(() => {
   let isLongPressAction = false;
   // 跳转公共函数
   function triggerReport(id, el) {
+    const version = el?.dataset.version || "v1";
     const currentBaseUrl =
       window.location.origin +
       window.location.pathname +
@@ -179,7 +192,7 @@ onDomReady(() => {
 
     window.open(
       `https://github.com/CollegesChat/university-information/issues/new?template=malicious_data.yml&title=${encodeURIComponent(
-        `[数据举报]：${id}`,
+        `[数据举报 ${version}]：${id}`,
       )}&target=${encodeURIComponent(
         document.querySelector('meta[itemprop="name"]').content,
       )}&extra=${encodeURIComponent(myHighlightUrl)}`,
