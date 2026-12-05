@@ -4,13 +4,13 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
-  overflow: hidden;
   height: 3lh;
 }
 
 /* 单段 p 的基础样式：垂直外边距统一收紧，避免与 .markdown p 的 16px 上边距折叠成过大行距 */
 .foldable-p,
 .fold-wrap {
+  overflow: hidden;
   interpolate-size: allow-keywords;
   transition: height 0.2s ease-in-out;
 }
