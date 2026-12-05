@@ -67,7 +67,7 @@
       fetch(searchDataURL).then(pages => pages.json())
     ]).then(([, pages]) => {
       window.bookSearchIndex = new MiniSearch(indexConfig);
-      return window.bookSearchIndex.addAllAsync(pages);
+      return window.bookSearchIndex.addAllAsync(pages, { chunkSize: 500 });
     }).then(() => input.required = false)
       .then(search);
   }
