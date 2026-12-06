@@ -73,7 +73,8 @@
   }
 
   function search() {
-    results.replaceChildren();
+    // replaceChildren() 要 Chromium 86，旧内核会抛 TypeError 导致搜索静默失效
+    results.textContent = '';
 
     if (!input.value) {
       return;
