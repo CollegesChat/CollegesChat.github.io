@@ -17,6 +17,18 @@
       );
     } catch (e) {}
 
+    // 无 :has() 时主题的抽屉失效，用 body 类名兜底（样式见 custom.css 的 .no-has）
+    if (!supportsHas) {
+      document.documentElement.classList.add("no-has");
+      [["menu-control", "menu-open"], ["toc-control", "toc-open"]].forEach(function (pair) {
+        var box = document.getElementById(pair[0]);
+        if (!box) return;
+        box.addEventListener("change", function () {
+          document.body.classList.toggle(pair[1], box.checked);
+        });
+      });
+    }
+
     var dismissed = false;
     try {
       dismissed = localStorage.getItem(KEY) === "true";

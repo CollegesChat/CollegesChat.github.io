@@ -377,3 +377,35 @@ img.book-icon {
   }
 }
 
+/* 旧内核抽屉：主题靠 body:has(#menu-control:checked)，无 :has() 时由 footer 脚本同步 body 类名 */
+@media screen and (max-width: 56rem) {
+  .no-has body.menu-open .book-menu {
+    visibility: initial;
+  }
+
+  .no-has body.menu-open .book-menu .book-menu-content {
+    transform: translateX(var(--menu-width));
+    box-shadow: 0 0 var(--space-8) rgba(0, 0, 0, .1);
+  }
+
+  .no-has body.menu-open .book-page {
+    opacity: .25;
+  }
+
+  .no-has body.menu-open .book-menu-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .no-has body.toc-open .book-header aside {
+    display: block;
+  }
+
+  .no-has body.menu-open #browser-warning {
+    z-index: 0;
+  }
+}
