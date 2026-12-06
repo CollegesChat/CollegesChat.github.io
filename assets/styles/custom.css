@@ -350,6 +350,18 @@ img.book-icon {
   display: block;
 }
 
+/* 旧内核两个版本同时展开，靠版本名区分；有 :has() 时标签栏已经写了 */
+.book-tabs > .book-tabs-content::before {
+  content: attr(data-label);
+  display: block;
+  margin-bottom: .4em;
+  font-weight: 600;
+}
+
+.book-tabs:has(> .book-tabs-content) > .book-tabs-content::before {
+  display: none;
+}
+
 /* color-mix() fallback for browsers without support (Chrome < 111, Safari < 16.2, Firefox < 113) */
 
 @supports not (background-color: color-mix(in srgb, red, blue)) {

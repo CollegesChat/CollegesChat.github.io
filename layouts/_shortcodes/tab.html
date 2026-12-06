@@ -33,7 +33,7 @@
 {{- $toc := .Parent.Store.Get "toc" -}}
 {{- $toc = $toc | append (dict "tab" $tab "headings" $headings) -}}
 {{- .Parent.Store.Set "toc" $toc -}}
-<div class="book-tabs-content markdown-inner" data-index="{{ .Ordinal }}">
+<div class="book-tabs-content markdown-inner" data-index="{{ .Ordinal }}" data-label="{{ .Get 0 }}">
 {{ $rendered | safeHTML -}}
 </div>
 <a href="#{{ $tab }}" id="{{ $tab }}" class="book-tabs-label">
