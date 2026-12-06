@@ -11,11 +11,14 @@ And you are ready to write docs!
 
 ## Browser Requirements
 
-- Chrome >= 112
+| | Chrome | Firefox | Safari |
+| --- | --- | --- | --- |
+| Minimum | 105 | 121 | 15.4 |
+| Recommended | 111 | 125 | 18.0 |
 
-- Firefox >= 117
+The minimum is the first stable version of `:has()`, which the tabs, the mobile drawer and the outdated-browser banner all depend on.
 
-- Safari >= 16.5
+Recommended is the version at which every style takes effect as intended.
 
 ## Environment variables
 
