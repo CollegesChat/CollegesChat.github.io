@@ -309,6 +309,11 @@ img.book-icon {
   height: 1em;
 }
 
+/* 无 :has() 的旧内核会丢弃下面所有 :has() 规则，先把内容放开，避免正文整片空白 */
+.markdown .book-tabs > .book-tabs-content {
+  display: block;
+}
+
 .book-tabs > a.book-tabs-label[href] {
   padding: var(--space-8) var(--space-16);
   cursor: pointer;
@@ -332,8 +337,8 @@ img.book-icon {
   background: color-mix(in srgb, var(--color-link) 12%, transparent);
 }
 
-.book-tabs:not(:has(:target, .is-active)) > .book-tabs-content:first-of-type {
-  display: block;
+.book-tabs:not(:has(:target, .is-active)) > .book-tabs-content:not(:first-of-type) {
+  display: none;
 }
 
 .book-tabs:has(:target, .is-active) > .book-tabs-content {
@@ -359,3 +364,4 @@ img.book-icon {
     background: rgba(128, 128, 128, 0.12);
   }
 }
+
